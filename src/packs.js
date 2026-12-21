@@ -35,8 +35,8 @@ const packs = {
     key: "B9BzUixK41IeII3slK_EaA",
   },
 
-  miunatshataechamongkalapiwat: {
-    name: "Miu Natsha Taechamongkalapiwat",
+  miunatsha: {
+    name: "Miu Natsha ",
     mega: "https://mega.nz/folder/eLBxiLIB#C402E-XW1YW0nFre_sr0jw",
     key: "C402E-XW1YW0nFre_sr0jw",
   },
