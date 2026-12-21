@@ -10,6 +10,12 @@ const packs = {
     mega: "https://mega.nz/folder/lFwzwQTZ#yretMbHrTsrGxgEBTkR_RA",
     key: "yretMbHrTsrGxgEBTkR_RA",
   },
+
+  lenamiu: {
+    name: "LenaMiu",
+    mega: "https://mega.nz/folder/cU9h2bIC#wpFD5uXWqCqZXTVWhPpNTg",
+    key: "wpFD5uXWqCqZXTVWhPpNTg",
+  },
 };
 
 export default packs;
