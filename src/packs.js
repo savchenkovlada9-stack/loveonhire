@@ -43,8 +43,8 @@ const packs = {
 
   buymyboss: {
     name: "Buy My Boss",
-    mega: "https://mega.nz/folder/8VB2Rb7C#c86VMU7Lcfo6hrF-YoG_gQ",
-    key: "c86VMU7Lcfo6hrF-YoG_gQ",
+    mega: "https://mega.nz/folder/lQQnjBBT#QWDnmcjEMeq-uOM85xr2PQ",
+    key: "QWDnmcjEMeq-uOM85xr2PQ",
   },
 
   mysafezone: {
