@@ -35,16 +35,10 @@ const packs = {
     key: "B9BzUixK41IeII3slK_EaA",
   },
 
-  miunatshataechamongkalapiwat: {
-    name: "Miu Natsha Taechamongkalapiwat",
+  miunatsha: {
+    name: "Miu Natsha",
     mega: "https://mega.nz/folder/eLBxiLIB#C402E-XW1YW0nFre_sr0jw",
     key: "C402E-XW1YW0nFre_sr0jw",
-  },
-
-  buymyboss: {
-    name: "Buy My Boss",
-    mega: "https://mega.nz/folder/8VB2Rb7C#c86VMU7Lcfo6hrF-YoG_gQ",
-    key: "c86VMU7Lcfo6hrF-YoG_gQ",
   },
 
   mysafezone: {
@@ -93,6 +87,12 @@ const packs = {
     name: "Mr.FanBoy",
     mega: "https://mega.nz/folder/e7433RoA#daVezvrRo4KMb4anzC7SlQ",
     key: "daVezvrRo4KMb4anzC7SlQ",
+  },
+
+  mybossiloveyou: {
+    name: "My Boss I Love You",
+    mega: "https://mega.nz/folder/lQQnjBBT#QWDnmcjEMeq-uOM85xr2PQ",
+    key: "QWDnmcjEMeq-uOM85xr2PQ",
   },
 };
 
