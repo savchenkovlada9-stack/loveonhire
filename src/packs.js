@@ -89,11 +89,12 @@ const packs = {
     key: "daVezvrRo4KMb4anzC7SlQ",
   },
 
-  mybossiloveyou: {
-    name: "My Boss I Love You",
-    mega: "https://mega.nz/folder/lQQnjBBT#QWDnmcjEMeq-uOM85xr2PQ",
-    key: "QWDnmcjEMeq-uOM85xr2PQ",
-  },
+  buymyboss: {
+    name: "Buy My Boss",
+    mega: "https://mega.nz/folder/8VB2Rb7C#c86VMU7Lcfo6hrF-YoG_gQ",
+    key: "c86VMU7Lcfo6hrF-YoG_gQ",
+  }, 
+
 
   miunatsha: {
     name: "Miu Natsha",
