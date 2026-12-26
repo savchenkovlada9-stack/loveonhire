@@ -101,6 +101,11 @@ const packs = {
     mega: "https://mega.nz/folder/eLBxiLIB#C402E-XW1YW0nFre_sr0jw",
     key: "C402E-XW1YW0nFre_sr0jw",
   },
+  mybossiloveyou: {
+    name: "My Boss I Love You",
+    mega: "https://mega.nz/folder/lQQnjBBT#QWDnmcjEMeq-uOM85xr2PQ",
+    key: "QWDnmcjEMeq-uOM85xr2PQ",
+  },
 };
 
 export default packs;
