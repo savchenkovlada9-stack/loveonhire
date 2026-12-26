@@ -20,46 +20,95 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 45px 24px;
   overflow: hidden;
   isolation: isolate;
-
-  background:
-    radial-gradient(ellipse at 18% 25%, rgba(0, 115, 75, 0.23), transparent 42%),
-    radial-gradient(ellipse at 85% 78%, rgba(0, 75, 55, 0.3), transparent 43%),
-    radial-gradient(ellipse at 50% 50%, #0a251b 0%, #061810 55%, #030d09 100%);
+  background: #03150e;
 }
 
-/* Snow */
+/* Animated emerald background */
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0, 150, 88, 0.4), transparent 35%),
+    radial-gradient(ellipse at 80% 65%, rgba(0, 110, 75, 0.38), transparent 38%),
+    radial-gradient(ellipse at 50% 50%, rgba(12, 75, 45, 0.55), transparent 50%),
+    linear-gradient(135deg, #03150e, #092b1b, #041b12, #0b3522);
+
+  background-size: 180% 180%;
+  animation: emeraldFlow 18s ease-in-out infinite alternate;
+}
+
+@keyframes emeraldFlow {
+  0% {
+    transform: translate(-3%, -2%) scale(1);
+    background-position: 0% 50%;
+  }
+
+  50% {
+    transform: translate(2%, 3%) scale(1.08);
+    background-position: 100% 50%;
+  }
+
+  100% {
+    transform: translate(-2%, 1%) scale(1.03);
+    background-position: 50% 100%;
+  }
+}
+
+/* Snowfall */
 
 .snow {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 .snowflake {
   position: absolute;
-  top: -15px;
+  top: -35px;
   display: block;
-  border-radius: 50%;
-  background: #eafff5;
-  box-shadow: 0 0 7px rgba(205, 255, 231, 0.5);
+
+  color: #f0fff8;
+  font-family: Arial, sans-serif;
+  line-height: 1;
+
+  text-shadow:
+    0 0 5px rgba(235, 255, 246, 0.8),
+    0 0 13px rgba(180, 255, 220, 0.45);
+
   animation: snowfall linear infinite;
   pointer-events: none;
+  user-select: none;
 }
 
 @keyframes snowfall {
   0% {
-    transform: translate3d(0, -20px, 0);
+    transform: translate3d(0, -30px, 0) rotate(0deg);
   }
+
+  25% {
+    transform: translate3d(var(--drift), 25vh, 0) rotate(90deg);
+  }
+
   50% {
-    transform: translate3d(28px, 50vh, 0);
+    transform: translate3d(calc(var(--drift) * -0.5), 50vh, 0) rotate(180deg);
   }
+
+  75% {
+    transform: translate3d(var(--drift), 75vh, 0) rotate(270deg);
+  }
+
   100% {
-    transform: translate3d(-18px, 105vh, 0);
+    transform: translate3d(0, 110vh, 0) rotate(360deg);
   }
 }
 
@@ -70,25 +119,25 @@ body {
   z-index: 1;
   width: 100%;
   max-width: 452px;
-  padding: 32px;
+  padding: 38px 32px 32px;
 
   background:
     linear-gradient(
       145deg,
-      rgba(20, 66, 48, 0.76),
-      rgba(7, 29, 21, 0.88)
+      rgba(20, 72, 49, 0.82),
+      rgba(5, 28, 19, 0.91)
     );
 
-  border: 1px solid rgba(151, 255, 201, 0.17);
+  border: 1px solid rgba(175, 255, 211, 0.2);
   border-radius: 27px;
 
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
 
   box-shadow:
-    0 25px 90px rgba(0, 0, 0, 0.42),
-    0 0 45px rgba(0, 180, 110, 0.09),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 25px 90px rgba(0, 0, 0, 0.45),
+    0 0 55px rgba(0, 190, 115, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
 
   transform-style: preserve-3d;
   transition: transform 0.18s ease-out, box-shadow 0.3s ease;
@@ -104,9 +153,9 @@ body {
 
   background: linear-gradient(
     135deg,
-    rgba(157, 255, 202, 0.3),
-    transparent 40%,
-    rgba(0, 190, 120, 0.16)
+    rgba(220, 255, 237, 0.42),
+    transparent 38%,
+    rgba(0, 220, 130, 0.2)
   );
 
   -webkit-mask:
@@ -120,9 +169,100 @@ body {
 
 .card:hover {
   box-shadow:
-    0 30px 100px rgba(0, 0, 0, 0.48),
-    0 0 55px rgba(0, 190, 120, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    0 30px 100px rgba(0, 0, 0, 0.5),
+    0 0 65px rgba(0, 210, 125, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Snow resting on top of the card */
+
+.snow-cap {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  right: 12px;
+  height: 23px;
+  z-index: 5;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eafff3 42%,
+    #ccebd9 100%
+  );
+
+  border-radius: 50% 48% 12px 10px / 65% 60% 35% 35%;
+
+  box-shadow:
+    0 3px 8px rgba(210, 255, 229, 0.22),
+    0 5px 16px rgba(0, 0, 0, 0.15),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+}
+
+.snow-cap::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 12px;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #e9fff2
+  );
+
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.snow-cap::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 9px;
+
+  background: linear-gradient(
+    180deg,
+    #dff7e9,
+    rgba(207, 242, 222, 0.45)
+  );
+
+  border-radius: 0 0 50% 50%;
+  filter: blur(2px);
+}
+
+.snow-pile {
+  position: absolute;
+  display: block;
+  background: linear-gradient(145deg, #fff, #d9f4e3);
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 3px rgba(130, 190, 155, 0.18);
+}
+
+.snow-pile-one {
+  width: 35px;
+  height: 16px;
+  left: 12%;
+  top: -5px;
+}
+
+.snow-pile-two {
+  width: 48px;
+  height: 18px;
+  left: 48%;
+  top: -7px;
+}
+
+.snow-pile-three {
+  width: 29px;
+  height: 13px;
+  right: 9%;
+  top: -4px;
 }
 
 /* Icon */
@@ -136,12 +276,12 @@ body {
   margin-bottom: 23px;
 
   border-radius: 15px;
-  border: 1px solid rgba(142, 255, 190, 0.18);
+  border: 1px solid rgba(142, 255, 190, 0.2);
 
-  background: rgba(0, 170, 105, 0.15);
-  color: #a4f5c5;
+  background: rgba(0, 170, 105, 0.17);
+  color: #b4ffd0;
 
-  box-shadow: 0 0 25px rgba(0, 200, 125, 0.09);
+  box-shadow: 0 0 25px rgba(0, 200, 125, 0.12);
   transform: translateZ(25px);
 }
 
@@ -171,7 +311,7 @@ h1 {
   justify-content: center;
   gap: 10px;
 
-  border: 1px solid rgba(190, 255, 218, 0.25);
+  border: 1px solid rgba(190, 255, 218, 0.28);
   border-radius: 14px;
 
   background: linear-gradient(110deg, #087c50, #10a66b);
@@ -182,8 +322,8 @@ h1 {
   text-decoration: none;
 
   box-shadow:
-    0 8px 25px rgba(0, 160, 95, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    0 8px 25px rgba(0, 160, 95, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
   transition: 0.25s ease;
   transform: translateZ(20px);
@@ -192,7 +332,7 @@ h1 {
 .mega-button:hover {
   background: linear-gradient(110deg, #09945f, #16bd7b);
   box-shadow:
-    0 10px 32px rgba(0, 190, 115, 0.3),
+    0 10px 32px rgba(0, 190, 115, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
   transform: translateZ(25px) translateY(-2px);
@@ -211,7 +351,7 @@ h1 {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(160, 255, 200, 0.2),
+    rgba(160, 255, 200, 0.22),
     transparent
   );
 }
@@ -223,7 +363,7 @@ h1 {
 
   margin-bottom: 12px;
 
-  color: #a6cbb6;
+  color: #b2d8c0;
   font-size: 13px;
 }
 
@@ -237,7 +377,7 @@ h1 {
   border-radius: 7px;
 
   background: transparent;
-  color: #8ce9b4;
+  color: #9af0bc;
 
   font-size: 12px;
   cursor: pointer;
@@ -246,14 +386,14 @@ h1 {
 
 .key-header button:hover {
   background: rgba(0, 190, 115, 0.12);
-  color: #c4ffda;
+  color: #d0ffe1;
 }
 
 .key-box {
   padding: 15px;
 
-  background: rgba(1, 13, 9, 0.55);
-  border: 1px solid rgba(151, 255, 201, 0.13);
+  background: rgba(1, 13, 9, 0.58);
+  border: 1px solid rgba(151, 255, 201, 0.15);
   border-radius: 12px;
 
   color: #d0e9d9;
@@ -278,11 +418,11 @@ h1 {
 
 @media (max-width: 520px) {
   .page {
-    padding: 20px 16px;
+    padding: 35px 16px;
   }
 
   .card {
-    padding: 26px 22px;
+    padding: 34px 22px 26px;
     border-radius: 23px;
   }
 
@@ -300,6 +440,10 @@ h1 {
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
+  .page::before {
+    animation: none;
+  }
+
   .snowflake {
     animation: none;
     display: none;

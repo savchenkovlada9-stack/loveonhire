@@ -3,13 +3,14 @@ import { ArrowUpRight, Copy, Check, Link2 } from "lucide-react";
 import packs from "./packs";
 import "./App.css";
 
-const snowflakes = Array.from({ length: 45 }, (_, i) => ({
+const snowflakes = Array.from({ length: 65 }, (_, i) => ({
   id: i,
   left: `${(i * 37.7) % 100}%`,
-  delay: `${(i * 0.83) % 15}s`,
-  duration: `${10 + (i % 9) * 2}s`,
-  size: `${2 + (i % 4)}px`,
-  opacity: 0.3 + (i % 6) * 0.1,
+  delay: `${(i * 0.83) % 18}s`,
+  duration: `${9 + (i % 10) * 2}s`,
+  size: `${10 + (i % 5) * 4}px`,
+  opacity: 0.35 + (i % 6) * 0.1,
+  drift: `${(i % 3 - 1) * 45}px`,
 }));
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
 
   const handleMouseLeave = () => {
     if (!cardRef.current) return;
+
     cardRef.current.style.transform =
       "perspective(1000px) rotateX(0deg) rotateY(0deg)";
   };
@@ -65,11 +67,13 @@ export default function App() {
               left: flake.left,
               animationDelay: flake.delay,
               animationDuration: flake.duration,
-              width: flake.size,
-              height: flake.size,
+              fontSize: flake.size,
               opacity: flake.opacity,
+              "--drift": flake.drift,
             }}
-          />
+          >
+            ❄
+          </span>
         ))}
       </div>
 
@@ -79,6 +83,12 @@ export default function App() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
       >
+        <div className="snow-cap">
+          <span className="snow-pile snow-pile-one" />
+          <span className="snow-pile snow-pile-two" />
+          <span className="snow-pile snow-pile-three" />
+        </div>
+
         <div className="icon">
           <Link2 size={22} />
         </div>
