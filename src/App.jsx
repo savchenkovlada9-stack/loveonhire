@@ -1,18 +1,53 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { ArrowUpRight, Copy, Check, Link2 } from "lucide-react";
 import packs from "./packs";
 import "./App.css";
 
+const snowflakes = Array.from({ length: 45 }, (_, i) => ({
+  id: i,
+  left: `${(i * 37.7) % 100}%`,
+  delay: `${(i * 0.83) % 15}s`,
+  duration: `${10 + (i % 9) * 2}s`,
+  size: `${2 + (i % 4)}px`,
+  opacity: 0.3 + (i % 6) * 0.1,
+}));
+
 export default function App() {
   const [copied, setCopied] = useState(false);
+  const cardRef = useRef(null);
 
   const id = window.location.pathname.split("/").filter(Boolean).pop();
   const pack = packs[id];
 
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+
+    const rect = cardRef.current.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const rotateY = (x - 0.5) * 12;
+    const rotateX = (0.5 - y) * 12;
+
+    cardRef.current.style.transform =
+      `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  };
+
+  const handleMouseLeave = () => {
+    if (!cardRef.current) return;
+    cardRef.current.style.transform =
+      "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+  };
+
   const copyKey = async () => {
-    await navigator.clipboard.writeText(pack.key);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(pack.key);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   if (!pack) {
@@ -21,18 +56,34 @@ export default function App() {
 
   return (
     <main className="page">
-      <div className="card">
-        <div className="badge">DOWNLOAD LINK</div>
+      <div className="snow">
+        {snowflakes.map((flake) => (
+          <span
+            key={flake.id}
+            className="snowflake"
+            style={{
+              left: flake.left,
+              animationDelay: flake.delay,
+              animationDuration: flake.duration,
+              width: flake.size,
+              height: flake.size,
+              opacity: flake.opacity,
+            }}
+          />
+        ))}
+      </div>
 
+      <div
+        className="card"
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
         <div className="icon">
-          <Link2 size={21} />
+          <Link2 size={22} />
         </div>
 
         <h1>{pack.name || "Download link"}</h1>
-
-        <p className="description">
-          Your file is ready.
-        </p>
 
         <a
           className="mega-button"
