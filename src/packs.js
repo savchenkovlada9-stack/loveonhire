@@ -106,6 +106,11 @@ const packs = {
     mega: "https://mega.nz/folder/lQQnjBBT#QWDnmcjEMeq-uOM85xr2PQ",
     key: "QWDnmcjEMeq-uOM85xr2PQ",
   },
+  dangerousqueen: {
+    name: "Dangerous Queen",
+    mega: "https://mega.nz/folder/KpAiyZyb#fhMpU_HcTBWjUZ--jXwngQ",
+    key: "fhMpU_HcTBWjUZ--jXwngQ",
+  },
 };
 
 export default packs;
